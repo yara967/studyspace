@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>StudySpace</title>
+</head>
+<body>
+
+    <h1>StudySpace</h1>
+
+    <input type="email" id="email" placeholder="Digite seu e-mail">
+    <input type="password" id="senha" placeholder="Digite sua senha">
+
+    <button onclick="entrar()">Entrar</button>
+
+    <p id="mensagem"></p>
+
+    <hr>
+
+    <h2>Cadastrar tarefa</h2>
+
+    <input type="text" id="titulo" placeholder="Título da tarefa">
+    <input type="text" id="materia" placeholder="Matéria">
+    <input type="date" id="data">
+
+    <button onclick="cadastrarTarefa()">Cadastrar</button>
+
+    <p id="mensagemTarefa"></p>
+
+    <h2>Minhas tarefas</h2>
+
+    <ul id="listaTarefas"></ul>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="banco.js"></script>
+
+</body>
+</html>
