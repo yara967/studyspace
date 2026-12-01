@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div>
+        <h1>StudySpace ♡</h1>
+        <p>Organize suas tarefas, matérias e notas em um só lugar.</p>
+
+        <a href="#">Início</a>
+        <a href="#atividades">Atividades</a>
+        <a href="#Materias">Matérias</a>
+        <a href="#notas">Notas</a>
+        <a href="#calendário">Calendário</a>
+    </div>
+
+    <section>
+
+        <div>
+            <h2 id="atividades">Atividades</h2>
+            <p>Acompanhe suas tarefas escolares.</p>
+
+            <div id="camposAtividades">
+                <input type="text" id="tarefa" placeholder="Digite uma tarefa">
+                <input type="date" id="prazo">
+                <button onclick="adicionarTarefa()">Adicionar tarefa</button>
+            </div>
+
+            <ul id="listaTarefas"></ul>
+        </div>
+
+        <div>
+            <h2 id="Materias">Matérias</h2>
+            <p>Organize suas disciplinas.</p>
+
+            <input type="text" id="materia" placeholder="Digite uma matéria">
+            <button onclick="adicionarMateria()">Adicionar</button>
+
+            <ul id="listaMaterias"></ul>
+        </div>
+
+        <div>
+            <h2 id="notas">Notas</h2>
+            <p>Registre suas notas e acompanhe seu desempenho escolar.</p>
+
+            <input type="text" id="nomeMateria" placeholder="Nome da matéria">
+            <input type="number" id="nota" placeholder="Sua nota">
+            <button onclick="adicionarNota()">Adicionar nota</button>
+
+            <ul id="listaNotas"></ul>
+        </div>
+
+        <div>
+            <h2 id="calendário">Calendário</h2>
+            <p>Confira suas próximas provas e trabalhos.</p>
+
+            <input type="text" id="evento" placeholder="Digite o evento">
+            <input type="date" id="dataEvento">
+            <button onclick="adicionarEvento()">Adicionar</button>
+
+            <ul id="listaEventos"></ul>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
