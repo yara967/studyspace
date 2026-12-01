@@ -1,8 +1,9 @@
 {
-    "rewrites": [
+    "redirects": [
         {
             "source": "/",
-            "destination": "/projeto.html"
+            "destination": "/projeto.html",
+            "permanent": false
         }
     ]
 }
