@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -9,65 +8,116 @@
 </head>
 <body>
 
-    <div>
-        <h1>StudySpace ♡</h1>
-        <p>Organize suas tarefas, matérias e notas em um só lugar.</p>
+    <div class="container">
 
-        <a href="#">Início</a>
-        <a href="#atividades">Atividades</a>
-        <a href="#Materias">Matérias</a>
-        <a href="#notas">Notas</a>
-        <a href="#calendário">Calendário</a>
-    </div>
+        <div class="menu-lateral">
 
-    <section>
+            <h1>StudySpace ♡</h1>
 
-        <div>
-            <h2 id="atividades">Atividades</h2>
-            <p>Acompanhe suas tarefas escolares.</p>
+            <nav>
+                <a href="#Inicio">Início</a>
+                <a href="#atividades">Tarefas</a>
+                <a href="#Materias">Matérias</a>
+                <a href="#notas">Notas</a>
+                <a href="#calendário">Calendário</a>
+            </nav>
 
-            <div id="camposAtividades">
-                <input type="text" id="tarefa" placeholder="Digite uma tarefa">
-                <input type="date" id="prazo">
-                <button onclick="adicionarTarefa()">Adicionar tarefa</button>
-            </div>
-
-            <ul id="listaTarefas"></ul>
         </div>
 
-        <div>
-            <h2 id="Materias">Matérias</h2>
-            <p>Organize suas disciplinas.</p>
+        <main>
+    <section id="Inicio">
 
-            <input type="text" id="materia" placeholder="Digite uma matéria">
-            <button onclick="adicionarMateria()">Adicionar</button>
+    <h2>Bem-vindo ao StudySpace! ♡</h2>
 
-            <ul id="listaMaterias"></ul>
+    <p>Organize sua rotina e acompanhe seu desempenho escolar.</p>
+
+    <div class="resumo">
+
+        <div class="card-resumo">
+            <h3>Matérias</h3>
+            <p id="totalMaterias">0 cadastradas</p>
         </div>
 
-        <div>
-            <h2 id="notas">Notas</h2>
-            <p>Registre suas notas e acompanhe seu desempenho escolar.</p>
-
-            <input type="text" id="nomeMateria" placeholder="Nome da matéria">
-            <input type="number" id="nota" placeholder="Sua nota">
-            <button onclick="adicionarNota()">Adicionar nota</button>
-
-            <ul id="listaNotas"></ul>
+        <div class="card-resumo">
+            <h3>Tarefas</h3>
+            <p id="totalTarefas">0 pendentes</p>
         </div>
 
-        <div>
-            <h2 id="calendário">Calendário</h2>
-            <p>Confira suas próximas provas e trabalhos.</p>
-
-            <input type="text" id="evento" placeholder="Digite o evento">
-            <input type="date" id="dataEvento">
-            <button onclick="adicionarEvento()">Adicionar</button>
-
-            <ul id="listaEventos"></ul>
+        <div class="card-resumo">
+            <h3>Eventos</h3>
+            <p id="totalEventos">0 próximos eventos</p>
         </div>
 
+        <div class="card-resumo">
+            <h3>Desempenho</h3>
+            <p id="mediaGeral">Sem notas registradas</p>
+        </div>
+
+        </div>
+        <h3>Próximas tarefas</h3>
+
+<ul id="tarefasDashboard">
+    <li>Nenhuma atividade cadastrada.</li>
+</ul>
+
+<h3>Próximos eventos</h3>
+
+<ul id="eventosDashboard">
+    <li>Nenhum evento próximo.</li>
+</ul>
+        
+
+<ul id="tarefasDashboard">
+</ul>
     </section>
+            <section>
+                <h2 id="atividades">Tarefas</h2>
+                <p>Acompanhe suas tarefas escolares.</p>
+
+                <div id="camposAtividades">
+                    <input type="text" id="tarefa" placeholder="Digite uma tarefa">
+                    <input type="date" id="prazo">
+                    <button onclick="adicionarTarefa()">Adicionar tarefa</button>
+                </div>
+
+                <ul id="listaTarefas"></ul>
+            </section>
+
+            <section>
+                <h2 id="Materias">Matérias</h2>
+                <p>Organize suas disciplinas.</p>
+
+                <input type="text" id="materia" placeholder="Digite uma matéria">
+                <button onclick="adicionarMateria()">Adicionar</button>
+
+                <ul id="listaMaterias"></ul>
+            </section>
+
+            <section>
+                <h2 id="notas">Notas</h2>
+                <p>Registre suas notas e acompanhe seu desempenho escolar.</p>
+
+                <input type="text" id="nomeMateria" placeholder="Nome da matéria">
+                <input type="number" id="nota" placeholder="Sua nota">
+                <button onclick="adicionarNota()">Adicionar nota</button>
+
+                <ul id="listaNotas"></ul>
+            </section>
+
+            <section>
+                <h2 id="calendário">Calendário</h2>
+                <p>Confira suas próximas provas e trabalhos.</p>
+
+                <input type="text" id="evento" placeholder="Digite o evento">
+                <input type="date" id="dataEvento">
+                <button onclick="adicionarEvento()">Adicionar</button>
+
+                <ul id="listaEventos"></ul>
+            </section>
+
+        </main>
+
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="banco.js"></script>

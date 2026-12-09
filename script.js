@@ -27,7 +27,7 @@ async function adicionarTarefa() {
     document.getElementById("tarefa").value = "";
     document.getElementById("prazo").value = "";
 
-    carregarTarefas();
+    await carregarTarefas();
 }
 
 async function carregarTarefas() {
@@ -75,6 +75,8 @@ async function carregarTarefas() {
             } else {
                 texto.style.textDecoration = "none";
             }
+
+            atualizarDashboard();
         };
 
         botaoExcluir.onclick = async function() {
@@ -89,6 +91,7 @@ async function carregarTarefas() {
             }
 
             novaTarefa.remove();
+            atualizarDashboard();
         };
 
         novaTarefa.appendChild(checkbox);
@@ -97,8 +100,9 @@ async function carregarTarefas() {
 
         document.getElementById("listaTarefas").appendChild(novaTarefa);
     });
-}
 
+    atualizarDashboard();
+}
 
 async function adicionarMateria() {
     let materia = document.getElementById("materia").value.trim();
@@ -119,7 +123,7 @@ async function adicionarMateria() {
 
     document.getElementById("materia").value = "";
 
-    carregarMaterias();
+    await carregarMaterias();
 }
 
 async function carregarMaterias() {
@@ -154,14 +158,16 @@ async function carregarMaterias() {
             }
 
             novaMateria.remove();
+            atualizarDashboard();
         };
 
         novaMateria.appendChild(botaoExcluir);
 
         document.getElementById("listaMaterias").appendChild(novaMateria);
     });
-}
 
+    atualizarDashboard();
+}
 
 async function adicionarNota() {
     let nomeMateria = document.getElementById("nomeMateria").value.trim();
@@ -194,7 +200,7 @@ async function adicionarNota() {
     document.getElementById("nomeMateria").value = "";
     document.getElementById("nota").value = "";
 
-    carregarNotas();
+    await carregarNotas();
 }
 
 async function carregarNotas() {
@@ -243,8 +249,9 @@ async function carregarNotas() {
 
         document.getElementById("listaNotas").appendChild(novaNota);
     }
-}
 
+    atualizarDashboard();
+}
 
 async function adicionarEvento() {
     let evento = document.getElementById("evento").value.trim();
@@ -270,7 +277,7 @@ async function adicionarEvento() {
     document.getElementById("evento").value = "";
     document.getElementById("dataEvento").value = "";
 
-    carregarEventos();
+    await carregarEventos();
 }
 
 async function carregarEventos() {
@@ -288,9 +295,148 @@ async function carregarEventos() {
 
     data.forEach(evento => {
         let novoEvento = document.createElement("li");
+        let textoEvento = document.createElement("span");
+        let botaoExcluir = document.createElement("button");
 
-        novoEvento.textContent = evento.evento + " - Data: " + evento.data_evento;
+        textoEvento.textContent = evento.evento + " - Data: " + evento.data_evento;
+        botaoExcluir.textContent = "Excluir";
+
+        botaoExcluir.onclick = async function() {
+            const { error } = await banco
+                .from("eventos")
+                .delete()
+                .eq("id", evento.id);
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            novoEvento.remove();
+            atualizarDashboard();
+        };
+
+        novoEvento.appendChild(textoEvento);
+        novoEvento.appendChild(botaoExcluir);
 
         document.getElementById("listaEventos").appendChild(novoEvento);
     });
+
+    atualizarDashboard();
 }
+
+function atualizarDashboard() {
+    let ids = [
+        "listaMaterias", "listaTarefas", "listaEventos",
+        "totalMaterias", "totalTarefas", "totalEventos",
+        "mediaGeral", "tarefasDashboard", "eventosDashboard"
+    ];
+
+    if (ids.some(id => !document.getElementById(id))) {
+        return;
+    }
+
+    let totalMaterias = document.getElementById("listaMaterias").children.length;
+
+    let listaTarefas = document.getElementById("listaTarefas").children;
+    let tarefasPendentes = 0;
+
+    for (let i = 0; i < listaTarefas.length; i++) {
+        let checkbox = listaTarefas[i].querySelector("input");
+
+        if (checkbox && checkbox.checked === false) {
+            tarefasPendentes++;
+        }
+    }
+
+    let listaEventos = document.getElementById("listaEventos").children;
+    let totalEventos = 0;
+
+    let hoje = new Date();
+
+    let dataHoje = hoje.getFullYear() + "-" +
+        String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
+        String(hoje.getDate()).padStart(2, "0");
+
+    for (let i = 0; i < listaEventos.length; i++) {
+        let textoEvento = listaEventos[i].querySelector("span").textContent;
+        let dataEvento = textoEvento.split(" - Data: ").pop();
+
+        if (dataEvento >= dataHoje) {
+            totalEventos++;
+        }
+    }
+
+    let somaTotal = 0;
+    let quantidadeTotal = 0;
+
+    for (let i = 0; i < somasNotas.length; i++) {
+        somaTotal += somasNotas[i];
+        quantidadeTotal += quantidadesNotas[i];
+    }
+
+    document.getElementById("totalMaterias").textContent =
+        totalMaterias + " cadastradas";
+
+    document.getElementById("totalTarefas").textContent =
+        tarefasPendentes + " pendentes";
+
+    document.getElementById("totalEventos").textContent =
+        totalEventos + " cadastrados";
+
+    if (quantidadeTotal > 0) {
+        let media = somaTotal / quantidadeTotal;
+
+        document.getElementById("mediaGeral").textContent =
+            "Média geral: " + media.toFixed(1);
+    } else {
+        document.getElementById("mediaGeral").textContent =
+            "Sem notas registradas";
+    }
+
+    let tarefasDashboard = document.getElementById("tarefasDashboard");
+
+    tarefasDashboard.innerHTML = "";
+
+    if (tarefasPendentes === 0) {
+        tarefasDashboard.innerHTML = "<li>Nenhuma tarefa pendente.</li>";
+    } else {
+        for (let i = 0; i < listaTarefas.length; i++) {
+            let checkbox = listaTarefas[i].querySelector("input");
+
+            if (checkbox && checkbox.checked === false) {
+                let textoTarefa = listaTarefas[i].querySelector("span").textContent;
+                let novaTarefa = document.createElement("li");
+
+                novaTarefa.textContent = textoTarefa;
+                tarefasDashboard.appendChild(novaTarefa);
+            }
+        }
+    }
+
+    let eventosDashboard = document.getElementById("eventosDashboard");
+
+    eventosDashboard.innerHTML = "";
+
+    let encontrouEvento = false;
+
+    for (let i = 0; i < listaEventos.length; i++) {
+        let textoEvento = listaEventos[i].querySelector("span").textContent;
+        let dataEvento = textoEvento.split(" - Data: ").pop();
+
+        if (dataEvento >= dataHoje) {
+            let novoEvento = document.createElement("li");
+
+            novoEvento.textContent = textoEvento;
+            eventosDashboard.appendChild(novoEvento);
+
+            encontrouEvento = true;
+        }
+    }
+
+    if (encontrouEvento === false) {
+        eventosDashboard.innerHTML = "<li>Nenhum evento próximo.</li>";
+    }
+}
+
+atualizarDashboard();
